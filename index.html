@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Payment • Ikhsan STORE</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Gold color + subtle glow */
+    :root{
+      --gold:#D4AF37;
+      --gold-dark:#b08d2a;
+    }
+    .glow-gold{
+      box-shadow: 0 6px 30px rgba(212,175,55,0.12), inset 0 1px 0 rgba(255,255,255,0.03);
+    }
+    .text-gold{
+      color: var(--gold);
+    }
+    .border-gold{
+      border-color: var(--gold);
+    }
+    /* decorative gradient background */
+    .bg-black-gold {
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(212,175,55,0.06), transparent 5%),
+                  linear-gradient(120deg, #0b0b0b 0%, #111111 40%, #0f0d08 100%);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-black-gold text-white font-sans flex items-center justify-center p-6">
+  <main class="w-full max-w-4xl mx-auto">
+    <section class="bg-gradient-to-br from-gray-900/60 to-black/60 backdrop-blur-md rounded-2xl p-6 sm:p-10 border border-gray-800 glow-gold">
+      <header class="flex items-center justify-between gap-4 mb-6">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold">Ikhsan <span class="text-gold">STORE</span></h1>
+          <p class="text-gray-400 mt-1">Pembayaran cepat & aman — pilih metode kamu</p>
+        </div>
+        <div class="text-right">
+          <span class="inline-block text-sm text-gray-300">Status:</span>
+          <div class="mt-1 inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gold">
+            <span class="w-2 h-2 rounded-full bg-green-400 block"></span>
+            <span class="text-sm text-gold font-medium">Online</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Left: Payment Methods -->
+        <div class="space-y-4">
+          <!-- Card template -->
+          <div class="p-4 rounded-xl bg-gradient-to-br from-gray-800/60 to-gray-900/40 border border-gray-800">
+            <h2 class="text-lg font-semibold text-gold">DANA</h2>
+            <p class="text-sm text-gray-300 mt-1">Arahkan pembayaran ke nomor berikut:</p>
+            <div class="mt-3 flex items-center justify-between gap-3">
+              <div>
+                <div id="danaNumber" class="text-xl font-mono select-all">088985371194</div>
+                <div class="text-xs text-gray-400 mt-1">Nama: Ikhsan STORE</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="copyText('088985371194')" class="px-3 py-2 rounded-md bg-gradient-to-br from-yellow-600 to-yellow-400 text-black font-semibold shadow hover:scale-105 transition">Copy</button>
+                <button onclick="showQRNotice()" class="px-3 py-2 rounded-md border border-gold text-gold">Scan</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-gradient-to-br from-gray-800/60 to-gray-900/40 border border-gray-800">
+            <h2 class="text-lg font-semibold text-gold">OVO</h2>
+            <p class="text-sm text-gray-300 mt-1">Nomor OVO:</p>
+            <div class="mt-3 flex items-center justify-between gap-3">
+              <div>
+                <div id="ovoNumber" class="text-xl font-mono select-all">085803313451</div>
+                <div class="text-xs text-gray-400 mt-1">Nama: Ikhsan STORE</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="copyText('085803313451')" class="px-3 py-2 rounded-md bg-gradient-to-br from-yellow-600 to-yellow-400 text-black font-semibold shadow hover:scale-105 transition">Copy</button>
+                <button onclick="showQRNotice()" class="px-3 py-2 rounded-md border border-gold text-gold">Scan</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-gradient-to-br from-gray-800/60 to-gray-900/40 border border-gray-800">
+            <h2 class="text-lg font-semibold text-gold">GOPAY</h2>
+            <p class="text-sm text-gray-300 mt-1">Nomor GoPay / Link:</p>
+            <div class="mt-3 flex items-center justify-between gap-3">
+              <div>
+                <div id="gopayNumber" class="text-xl font-mono select-all">085803313451</div>
+                <div class="text-xs text-gray-400 mt-1">Nama: Ikhsan STORE</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="copyText('085803313451')" class="px-3 py-2 rounded-md bg-gradient-to-br from-yellow-600 to-yellow-400 text-black font-semibold shadow hover:scale-105 transition">Copy</button>
+                <button onclick="showQRNotice()" class="px-3 py-2 rounded-md border border-gold text-gold">Scan</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right: QRIS -->
+        <div class="p-4 rounded-xl bg-gradient-to-br from-gray-800/50 to-gray-900/30 border border-gray-800 flex flex-col items-center">
+          <h2 class="text-lg font-semibold text-gold mb-2">QRIS</h2>
+          <p class="text-sm text-gray-300 mb-4 text-center">Scan atau unduh QRIS untuk membayar. Pastikan aplikasi dompet kamu mendukung QRIS.</p>
+
+          <div class="w-full max-w-sm bg-white/5 p-4 rounded-xl border border-gray-800">
+            <div class="flex items-center justify-center">
+              <!-- QR image -->
+              <img id="qrisImage" src="https://photos.app.goo.gl/psFzHCcNdocMZDV98" alt="QRIS Ikhsan STORE" class="object-contain w-64 h-64 rounded-lg drop-shadow-lg">
+            </div>
+            <div class="mt-4 flex items-center justify-between gap-2">
+              <button onclick="downloadQR()" class="flex-1 px-3 py-2 rounded-md bg-gradient-to-br from-yellow-600 to-yellow-400 text-black font-semibold mr-2">Download QR</button>
+              <button onclick="copyText(document.getElementById('qrisImage').src)" class="px-3 py-2 rounded-md border border-gold text-gold">Copy QR Link</button>
+            </div>
+
+            <div class="mt-3 text-xs text-gray-400">
+              <strong>Dicetak oleh:</strong> 93600915 <br>
+              <strong>NMID:</strong> ID1025427919069
+            </div>
+          </div>
+
+          <div class="mt-5 w-full text-center text-sm text-gray-400">
+            <span>Butuh bukti transfer? kirim screen ke WhatsApp kami.</span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="mt-6 text-center text-sm text-gray-400">
+        <span>Tip: Tekan <span class="text-gold font-semibold">Copy</span> untuk menyalin nomor. Tombol <span class="text-gold font-semibold">Download QR</span> menyimpan gambar QR ke perangkatmu.</span>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    // Copy helper
+    async function copyText(text){
+      try {
+        await navigator.clipboard.writeText(text);
+        toast('Tersalin ke clipboard!');
+      } catch (e) {
+        toast('Gagal menyalin — izinkan akses clipboard.');
+      }
+    }
+
+    // Download QR image (fetch blob then download)
+    async function downloadQR() {
+      const img = document.getElementById('qrisImage');
+      const url = img.src;
+      try {
+        const res = await fetch(url, {mode: 'cors'});
+        if (!res.ok) throw new Error('Fetch gagal');
+        const blob = await res.blob();
+        const a = document.createElement('a');
+        const urlBlob = URL.createObjectURL(blob);
+        a.href = urlBlob;
+        a.download = 'qris-ikhsan-store.png';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(urlBlob);
+        toast('QR berhasil diunduh!');
+      } catch (err) {
+        // fallback: copy link
+        await navigator.clipboard.writeText(url);
+        toast('Gagal unduh (CORS). Link QR disalin ke clipboard.');
+      }
+    }
+
+    function showQRNotice(){
+      toast('Gunakan tombol di samping QR untuk mengunduh atau menyalin link QR.');
+    }
+
+    // Simple toast
+    function toast(msg){
+      const t = document.createElement('div');
+      t.textContent = msg;
+      t.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 bg-gray-900/90 text-white px-4 py-2 rounded-md shadow-lg z-50';
+      document.body.appendChild(t);
+      setTimeout(()=> t.classList.add('opacity-0'), 1800);
+      setTimeout(()=> t.remove(), 2300);
+    }
+  </script>
+</body>
+</html>
